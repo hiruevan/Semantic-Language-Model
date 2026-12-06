@@ -5,6 +5,8 @@ from fastapi.responses import FileResponse
 from contextlib import asynccontextmanager
 from SLM import load_json, determine_command, COMMAND_VECTOR_FILE, WORD_VECTOR_FILE
 
+from cheatGPT import prompt
+
 
 # ------------------------------------------------------------
 # Configuration
@@ -204,6 +206,13 @@ def process_semion(input_text):
         "confidence": confidence
     }
 
+def gpt(input_text):
+    return {
+        "response": prompt(input_text),
+        "command": 'gpt',
+        "confidence": 1
+    }
+
 
 # ------------------------------------------------------------
 # API endpoints
@@ -224,6 +233,8 @@ def js():
 
 @app.post("/api/chat", response_model=ChatResponse)
 def chat(request: ChatRequest):
+
+    # return gpt(request.message)
 
     return process_semion(
         request.message
