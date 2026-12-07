@@ -5,7 +5,7 @@ from fastapi.responses import FileResponse
 from contextlib import asynccontextmanager
 from SLM import load_json, determine_command, COMMAND_VECTOR_FILE, WORD_VECTOR_FILE
 
-from cheatGPT import prompt
+from cheatGPT import prompt, prompt_setup
 
 
 # ------------------------------------------------------------
@@ -230,6 +230,7 @@ def css():
 def js():
     return FileResponse(JS_FILE)
 
+# prompt_setup()
 
 @app.post("/api/chat", response_model=ChatResponse)
 def chat(request: ChatRequest):
